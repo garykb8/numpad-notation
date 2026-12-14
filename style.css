@@ -1,0 +1,82 @@
+:root {
+  --ink: #16161d;
+  --muted: #5b5b6b;
+  --line: #e4e4ec;
+  --accent: #4040f0;
+  --paper: #ffffff;
+  --tint: #f5f5fa;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ececf2;
+    --muted: #a3a3b5;
+    --line: #2c2c38;
+    --accent: #8c8cff;
+    --paper: #15151c;
+    --tint: #1d1d27;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main, header, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+header img { width: 36px; height: 36px; border-radius: 8px; }
+header a { color: inherit; text-decoration: none; font-weight: 650; }
+header nav { margin-left: auto; display: flex; gap: 20px; font-size: 15px; }
+header nav a { font-weight: 500; color: var(--muted); }
+header nav a:hover, header nav a[aria-current] { color: var(--ink); }
+
+h1 { font-size: 34px; line-height: 1.2; margin: 24px 0 12px; letter-spacing: -0.01em; }
+h2 { font-size: 21px; margin: 40px 0 8px; }
+p, li { color: var(--ink); }
+.lead { font-size: 19px; color: var(--muted); margin-top: 0; }
+.updated { color: var(--muted); font-size: 15px; }
+
+a { color: var(--accent); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+
+.stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+.stores a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.stores a:hover { filter: brightness(1.1); }
+
+figure { margin: 32px 0; }
+figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { white-space: nowrap; }
+
+footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  padding-bottom: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+footer a { color: inherit; }
